@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dino-Style Agentic Game Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="logo-area">
+                <span class="pulse-dot"></span>
+                <h1>Dino-Style <span>Agentic Control</span></h1>
+            </div>
+            <div class="connection-badge status-disconnected" id="conn-badge">
+                <span class="badge-dot"></span>
+                <span id="conn-text">Connecting Server...</span>
+            </div>
+        </header>
+
+        <!-- Main Workspace Layout -->
+        <div class="workspace-grid">
+            
+            <!-- Left Side: Control & Stats -->
+            <div class="left-panel">
+                
+                <!-- Status & Control Card -->
+                <div class="premium-card status-card">
+                    <div class="card-glow"></div>
+                    <div class="status-header">
+                        <div class="title-wrap">
+                            <h3>GAME STATUS</h3>
+                            <p class="subtitle">Real-time simulation loop state</p>
+                        </div>
+                        <span class="game-badge badge-running" id="game-status-text">RUNNING</span>
+                    </div>
+                    <div class="episode-info">
+                        <span>Episode: <strong id="episode-id-val">-</strong></span>
+                        <span>Physics: <strong class="neon-blue">10 Hz (dt=100ms)</strong></span>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-restart" id="btn-restart-ui">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                            Restart Game
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Metrics Dashboard -->
+                <div class="metrics-grid">
+                    <!-- Metric 1: Survival Time -->
+                    <div class="premium-card metric-card">
+                        <div class="card-glow neon-blue-glow"></div>
+                        <div class="metric-icon blue-theme">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        </div>
+                        <div class="metric-info">
+                            <span class="metric-label">Survival Time</span>
+                            <div class="metric-value-wrap">
+                                <span class="metric-value" id="survival-time-val">0.0</span>
+                                <span class="metric-unit">sec</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Metric 2: Ground Time Ratio -->
+                    <div class="premium-card metric-card">
+                        <div class="card-glow neon-green-glow"></div>
+                        <div class="metric-icon green-theme">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                        </div>
+                        <div class="metric-info">
+                            <span class="metric-label">Ground Time Ratio</span>
+                            <div class="metric-value-wrap">
+                                <span class="metric-value" id="ground-ratio-val">100</span>
+                                <span class="metric-unit">%</span>
+                            </div>
+                        </div>
+                        <div class="progress-bar-wrap">
+                            <div class="progress-bar-fill" id="ground-ratio-bar" style="width: 100%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Metric 3: Airtime -->
+                    <div class="premium-card metric-card">
+                        <div class="card-glow neon-purple-glow"></div>
+                        <div class="metric-icon purple-theme">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.7 7.7a2.5 2.5 0 1 1 3.5 3.5L12 20.3l-9.2-9.1a2.5 2.5 0 1 1 3.5-3.5L12 13.3z"/></svg>
+                        </div>
+                        <div class="metric-info">
+                            <span class="metric-label">Total Airtime</span>
+                            <div class="metric-value-wrap">
+                                <span class="metric-value" id="airtime-val">0.0</span>
+                                <span class="metric-unit">sec</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Metric 4: Unnecessary Jumps -->
+                    <div class="premium-card metric-card">
+                        <div class="card-glow neon-orange-glow"></div>
+                        <div class="metric-icon orange-theme">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        </div>
+                        <div class="metric-info">
+                            <span class="metric-label">Unnecessary Jumps</span>
+                            <div class="metric-value-wrap">
+                                <span class="metric-value" id="unnecessary-jumps-val">0</span>
+                                <span class="metric-unit">jumps</span>
+                            </div>
+                        </div>
+                        <div class="jump-sub">Total Jumps: <span id="total-jumps-val">0</span></div>
+                    </div>
+                </div>
+
+                <!-- Action Pipeline Card (Action Queue Visualization) -->
+                <div class="premium-card action-pipeline-card">
+                    <div class="card-glow"></div>
+                    <div class="pipeline-header">
+                        <h4>Delayed Action Queue</h4>
+                        <div class="latency-badge">Latency: <span id="action-delay-val">300</span>ms</div>
+                    </div>
+                    <div class="timeline-visual" id="action-timeline-list">
+                        <p class="empty-queue-msg">No actions currently queued</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Side: Game Canvas & Brain Terminal -->
+            <div class="right-panel">
+                
+                <!-- Game Canvas Frame -->
+                <div class="premium-card game-canvas-card">
+                    <div class="card-glow game-glow" id="game-glow-effect"></div>
+                    <div class="canvas-header">
+                        <div class="left-canvas-title">
+                            <span class="live-pulse"></span>
+                            <h4>Game Visualizer 2D</h4>
+                        </div>
+                        <div class="player-state-indicator">
+                            Player: <span class="state-txt text-ground" id="player-state-badge">GROUND</span>
+                        </div>
+                    </div>
+                    <div class="canvas-container">
+                        <canvas id="game-canvas" width="800" height="280"></canvas>
+                    </div>
+                </div>
+
+                <!-- Agent Brain Log Terminal -->
+                <div class="premium-card brain-card">
+                    <div class="card-glow neon-cyan-glow"></div>
+                    <div class="brain-header">
+                        <div class="brain-title">
+                            <svg class="brain-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+                                <path d="M12 6v12M6 12h12M7.5 7.5l9 9M7.5 16.5l9-9"/>
+                            </svg>
+                            <h4>Agent Brain Reasoning Terminal</h4>
+                        </div>
+                        <span class="model-badge">LLM Polling @ 2 Hz (500ms)</span>
+                    </div>
+                    <div class="terminal-body" id="brain-terminal-log">
+                        <div class="term-line timestamp">[0.0s] Game engine initialized. Waiting for LLM agent actions...</div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Script Entrypoint -->
+    <script src="/static/app.js"></script>
+</body>
+</html>
